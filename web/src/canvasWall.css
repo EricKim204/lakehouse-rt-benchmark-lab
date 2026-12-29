@@ -1,0 +1,22 @@
+.canvas-wall {
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+  --wall-tone: #215fa9;
+  --wall-late: #975600;
+  --wall-fail: #ad3026;
+  --wall-mark: white;
+}
+.canvas-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px }
+.canvas-panel { min-width: 0; overflow-wrap: anywhere }
+.canvas-panel:last-child { --wall-tone: #007566 }
+.canvas-panel h3 { color: var(--wall-tone); margin: 8px 0 2px }
+.canvas-panel canvas { display: block; width: 100%; margin: 8px 0; cursor: pointer; color: inherit }
+.canvas-panel canvas:focus-visible { outline: 2px solid var(--wall-tone); outline-offset: 2px }
+[data-theme=dark] .canvas-wall {
+  --wall-tone: #91c4ff;
+  --wall-late: #ffc573;
+  --wall-fail: #ffa99e;
+  --wall-mark: #142333;
+}
+[data-theme=dark] .canvas-panel:last-child { --wall-tone: #60ddc9 }
+@container (max-width: 540px) { .canvas-pair { grid-template-columns: minmax(0, 1fr) } }

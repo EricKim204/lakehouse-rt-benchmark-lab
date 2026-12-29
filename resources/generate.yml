@@ -1,0 +1,24 @@
+resources:
+  jobs:
+    generate:
+      name: ${var.prefix}-generate
+      performance_target: STANDARD
+      max_concurrent_runs: 1
+      timeout_seconds: 1800
+      queue:
+        enabled: false
+      parameters:
+        - {name: scale, default: tiny}
+        - {name: seed, default: '42'}
+      tasks:
+        - task_key: generate
+          max_retries: 0
+          timeout_seconds: 1800
+          retry_on_timeout: false
+          notebook_task:
+            notebook_path: ../data/setup.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              scale: '{{job.parameters.scale}}'
+              seed: '{{job.parameters.seed}}'

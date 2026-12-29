@@ -1,0 +1,16 @@
+.venv/
+*.pyc
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+dist/
+.databricks/
+.local/
+*.egg-info/
+app/static/
+worker_src/
+build/
+targets.local.yml
+evidence/
+docs/*.local.html

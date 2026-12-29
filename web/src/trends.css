@@ -1,0 +1,28 @@
+.trends {
+  --trend-a: #2664b4;
+  --trend-b: #008375;
+  --trend-grid: #dce4ea;
+  background: white;
+  color: #273d53;
+  min-width: 0;
+  padding: 16px;
+  border-radius: 10px;
+}
+[data-theme=dark] .trends {
+  --trend-a: #87baff;
+  --trend-b: #54daca;
+  --trend-grid: #364c60;
+  background: #132434;
+  color: #dfebf5;
+}
+.trends .trend-key { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 16px; overflow-wrap: anywhere }
+.trends .trend-key span::before { content: ''; display: inline-block; width: 22px; vertical-align: middle; margin-right: 7px; border-top: 3px solid var(--trend-a) }
+.trends .trend-key span + span::before { border-top: 3px dashed var(--trend-b) }
+.trends .trend-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px }
+.trends .trend-plot { height: 198px; min-width: 0 }
+.trends .trend-table { overflow-x: auto; margin-top: 16px }
+.trends table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums }
+.trends :is(th, td) { padding: 7px; border-bottom: 1px solid var(--trend-grid); text-align: right; color: inherit; background: transparent }
+.trends th[scope=row], .trends th[rowspan] { text-align: left }
+.trends th[colspan] { text-align: center; color: var(--trend-a) }
+.trends th[colspan] + th { color: var(--trend-b) }

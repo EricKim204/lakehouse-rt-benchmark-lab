@@ -1,0 +1,7 @@
+tier,rep,layout,warehouse,sessions,requests,not_dispatched,seq_skipped,wall_s
+t100,0,auto,serverless,16,64,0,0,9.785
+t100,0,po,serverless,16,64,0,0,17.889
+t100,0,nopo,rt,16,64,0,0,34.461
+t100,0,nopo,serverless,16,64,0,0,23.718
+t100,0,auto,rt,16,64,0,0,8.935
+t100,0,po,rt,16,64,0,0,23.133

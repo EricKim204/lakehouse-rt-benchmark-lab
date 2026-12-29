@@ -1,0 +1,86 @@
+{
+ "nopo.customers": {
+  "files": 64,
+  "mb": 1,
+  "mean_file_mb": 0.0,
+  "clustering": "[]",
+  "auto": "false"
+ },
+ "nopo.invoices": {
+  "files": 1070,
+  "mb": 1638,
+  "mean_file_mb": 1.5,
+  "clustering": "[]",
+  "auto": "false"
+ },
+ "nopo.journal": {
+  "files": 2390,
+  "mb": 10991,
+  "mean_file_mb": 4.6,
+  "clustering": "[]",
+  "auto": "false"
+ },
+ "nopo.gold_customer_month": {
+  "files": 38,
+  "mb": 160,
+  "mean_file_mb": 4.2,
+  "clustering": "[]",
+  "auto": "false"
+ },
+ "po.customers": {
+  "files": 1,
+  "mb": 0,
+  "mean_file_mb": 0.4,
+  "clustering": "[]",
+  "auto": "false"
+ },
+ "po.invoices": {
+  "files": 25,
+  "mb": 1515,
+  "mean_file_mb": 60.6,
+  "clustering": "[]",
+  "auto": "false"
+ },
+ "po.journal": {
+  "files": 170,
+  "mb": 9013,
+  "mean_file_mb": 53.0,
+  "clustering": "[]",
+  "auto": "false"
+ },
+ "po.gold_customer_month": {
+  "files": 3,
+  "mb": 156,
+  "mean_file_mb": 51.9,
+  "clustering": "[]",
+  "auto": "false"
+ },
+ "auto.customers": {
+  "files": 64,
+  "mb": 1,
+  "mean_file_mb": 0.0,
+  "clustering": "[]",
+  "auto": "true"
+ },
+ "auto.invoices": {
+  "files": 30,
+  "mb": 1858,
+  "mean_file_mb": 61.9,
+  "clustering": "[\"customer_id\",\"invoice_id\"]",
+  "auto": "true"
+ },
+ "auto.journal": {
+  "files": 212,
+  "mb": 12034,
+  "mean_file_mb": 56.8,
+  "clustering": "[\"customer_id\",\"posted_date\"]",
+  "auto": "true"
+ },
+ "auto.gold_customer_month": {
+  "files": 38,
+  "mb": 160,
+  "mean_file_mb": 4.2,
+  "clustering": "[]",
+  "auto": "true"
+ }
+}

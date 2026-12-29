@@ -1,0 +1,8 @@
+fastapi==0.168.0
+duckdb==2.0.1
+uvicorn==0.57.0
+psycopg[binary]==3.3.10
+databricks-sdk==0.178.0
+databricks-sql-connector[kernel]==4.11.0
+databricks-sql-kernel==1.7.0
+pyarrow==26.0.1

@@ -1,0 +1,39 @@
+resources:
+  apps:
+    console:
+      name: ${var.prefix}-console
+      source_code_path: ../app
+      config:
+        command: [python, main.py]
+        env:
+          - {name: LAB_ROLE, value: console}
+          - {name: LAB_CATALOG, value: '${var.catalog}'}
+          - {name: LAB_SCHEMA, value: '${var.schema}'}
+          - {name: LAB_A_ID, value: '${var.a_id}'}
+          - {name: LAB_B_ID, value: '${var.b_id}'}
+          - {name: LAKEBASE_ENDPOINT, value: '${var.lakebase_endpoint}'}
+          - {name: PGHOST, value: '${var.pghost}'}
+          - {name: PGDATABASE, value: '${var.pgdatabase}'}
+    worker:
+      name: ${var.prefix}-worker
+      source_code_path: ../worker_src
+      resources:
+        - name: standard
+          sql_warehouse:
+            id: ${var.a_id}
+            permission: CAN_USE
+        - name: realtime
+          sql_warehouse:
+            id: ${var.b_id}
+            permission: CAN_USE
+      config:
+        command: [python, main.py]
+        env:
+          - {name: LAB_ROLE, value: worker}
+          - {name: LAB_CATALOG, value: '${var.catalog}'}
+          - {name: LAB_SCHEMA, value: '${var.schema}'}
+          - {name: LAB_A_ID, value_from: standard}
+          - {name: LAB_B_ID, value_from: realtime}
+          - {name: LAKEBASE_ENDPOINT, value: '${var.lakebase_endpoint}'}
+          - {name: PGHOST, value: '${var.pghost}'}
+          - {name: PGDATABASE, value: '${var.pgdatabase}'}

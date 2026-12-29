@@ -1,0 +1,9 @@
+{
+  "reps": 3,
+  "seq": 20,
+  "conc": 16,
+  "burst": 400,
+  "layouts": "off,manual,auto",
+  "warehouses": "serverless,rt",
+  "run_id": "20261223-060737-88a8"
+}

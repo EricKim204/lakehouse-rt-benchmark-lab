@@ -1,0 +1,39 @@
+bundle:
+  name: benchmark-lab
+  databricks_cli_version: '>= 1.25.0'
+
+include:
+  - resources/*.yml
+
+sync:
+  include:
+    - app/static/**
+    - worker_src/**
+  exclude:
+    - web/**
+    - tests/**
+    - docs/**
+    - studies/**
+
+variables:
+  prefix:
+    description: Workspace-unique app name prefix, up to 22 lowercase letters, digits and hyphens
+  catalog:
+    description: Existing Unity Catalog catalog
+  schema:
+    description: Dedicated existing benchmark schema
+  a_id:
+    description: Standard SQL warehouse ID
+  b_id:
+    description: Lakehouse RT warehouse ID
+  lakebase_endpoint:
+    description: projects/<project>/branches/<branch>/endpoints/<endpoint>
+  pghost:
+    description: Lakebase endpoint hostname
+  pgdatabase:
+    description: Existing PostgreSQL database
+
+targets:
+  dev:
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}/${var.prefix}

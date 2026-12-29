@@ -1,0 +1,86 @@
+{
+  "off.invoices": {
+    "clusteringColumns": "[]",
+    "clusterByAuto": "false",
+    "numFiles": 11,
+    "sizeInBytes": 400767115,
+    "mean_file_mb": 36.4
+  },
+  "off.spend": {
+    "clusteringColumns": "[]",
+    "clusterByAuto": "false",
+    "numFiles": 13,
+    "sizeInBytes": 442911989,
+    "mean_file_mb": 34.1
+  },
+  "off.journal": {
+    "clusteringColumns": "[]",
+    "clusterByAuto": "false",
+    "numFiles": 67,
+    "sizeInBytes": 2155049802,
+    "mean_file_mb": 32.2
+  },
+  "off.monthly": {
+    "clusteringColumns": "[]",
+    "clusterByAuto": "false",
+    "numFiles": 3,
+    "sizeInBytes": 130285698,
+    "mean_file_mb": 43.4
+  },
+  "manual.invoices": {
+    "clusteringColumns": "[\"customer_id\"]",
+    "clusterByAuto": "false",
+    "numFiles": 8,
+    "sizeInBytes": 1084196697,
+    "mean_file_mb": 135.5
+  },
+  "manual.spend": {
+    "clusteringColumns": "[\"customer_id\"]",
+    "clusterByAuto": "false",
+    "numFiles": 8,
+    "sizeInBytes": 936915468,
+    "mean_file_mb": 117.1
+  },
+  "manual.journal": {
+    "clusteringColumns": "[\"customer_id\"]",
+    "clusterByAuto": "false",
+    "numFiles": 64,
+    "sizeInBytes": 3415187082,
+    "mean_file_mb": 53.4
+  },
+  "manual.monthly": {
+    "clusteringColumns": "[\"customer_id\"]",
+    "clusterByAuto": "false",
+    "numFiles": 1,
+    "sizeInBytes": 130789853,
+    "mean_file_mb": 130.8
+  },
+  "auto.invoices": {
+    "clusteringColumns": "[\"customer_id\",\"invoice_id\"]",
+    "clusterByAuto": "true",
+    "numFiles": 14,
+    "sizeInBytes": 768117529,
+    "mean_file_mb": 54.9
+  },
+  "auto.spend": {
+    "clusteringColumns": "[\"customer_id\"]",
+    "clusterByAuto": "true",
+    "numFiles": 15,
+    "sizeInBytes": 553486340,
+    "mean_file_mb": 36.9
+  },
+  "auto.journal": {
+    "clusteringColumns": "[\"customer_id\"]",
+    "clusterByAuto": "true",
+    "numFiles": 64,
+    "sizeInBytes": 1326306016,
+    "mean_file_mb": 20.7
+  },
+  "auto.monthly": {
+    "clusteringColumns": "[]",
+    "clusterByAuto": "true",
+    "numFiles": 4,
+    "sizeInBytes": 128793093,
+    "mean_file_mb": 32.2
+  }
+}

@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+web_tools() {
+    command -v npm >/dev/null && command -v node >/dev/null || {
+        echo 'Install Node 22.13+ and npm.' >&2
+        exit 2
+    }
+    node -e 'const [major, minor] = process.versions.node.split(".").map(Number);
+        process.exit(major > 23 || (major === 23 ? minor >= 5 : major === 22 && minor >= 13) ? 0 : 1)' || {
+        echo 'Use Node 22.13+, 23.5+ or 24+.' >&2
+        exit 2
+    }
+}
+preflight() {
+    web_tools
+    command -v uv >/dev/null || { echo 'Install uv.' >&2; exit 2; }
+    uv sync --locked "$@" || {
+        echo 'Check Python 3.11–3.13 and package access. See docs/BUNDLE.md (package index access).' >&2
+        exit 2
+    }
+    npm --prefix web ci "$@" --no-audit --no-fund || {
+        echo 'Check web/package-lock.json and the npm cache. See docs/BUNDLE.md.' >&2
+        exit 2
+    }
+}
+build_web() {
+    npm --prefix web run build
+}
+stage_worker() {
+    mkdir -p worker_src
+    cp app/{app.yaml,main.py,driver.py,engine.py,store.py,telemetry.py,workloads.py,provenance.py,requirements.txt} worker_src/
+}
+case "${1:-}" in
+    preflight) preflight --offline ;;
+    local)
+        preflight
+        build_web
+        export LAB_ROLE=local LAB_LOCAL_DIR="$PWD/.local"
+        mkdir -p "$LAB_LOCAL_DIR"
+        uv run --offline --locked python -m data.local
+        exec uv run --offline --locked python app/main.py
+        ;;
+    lint)
+        preflight --offline
+        uv run --offline --locked ruff check .
+        uv run --offline --locked pytest -q
+        npm --prefix web run lint
+        ;;
+    validate|deploy|setup|start|status|stop)
+        action=$1
+        shift
+        if [[ $# != 2 || $1 != --profile || -z $2 ]]; then
+            echo 'Supply --profile NAME explicitly. See docs/BUNDLE.md for bundle variables.' >&2
+            exit 2
+        fi
+        flags=(--profile "$2" --target dev)
+        case "$action" in
+            validate|deploy)
+                web_tools
+                npm --prefix web ci
+                build_web
+                stage_worker
+                databricks bundle validate "${flags[@]}"
+                if [[ $action == deploy ]]; then databricks bundle deploy "${flags[@]}"; fi
+                ;;
+            setup) databricks bundle run generate "${flags[@]}" --params scale=tiny,seed=42 ;;
+            start)
+                databricks bundle run worker "${flags[@]}"
+                databricks bundle run console "${flags[@]}"
+                ;;
+            status|stop)
+                prefix=${BUNDLE_VAR_prefix:-}
+                if [[ ! $prefix =~ ^[a-z]([a-z0-9-]{0,20}[a-z0-9])?$ ]]; then
+                    echo 'Set BUNDLE_VAR_prefix to the deployed App prefix. See docs/BUNDLE.md.' >&2
+                    exit 2
+                fi
+                operation=get
+                if [[ $action == stop ]]; then operation=stop; fi
+                failed=0
+                for role in console worker; do
+                    databricks apps "$operation" "$prefix-$role" --profile "$2" || failed=1
+                done
+                exit "$failed"
+                ;;
+        esac
+        ;;
+    *) echo 'Usage: ./lab preflight | local | lint | {validate|deploy|setup|start|status|stop} --profile NAME' >&2; exit 2 ;;
+esac

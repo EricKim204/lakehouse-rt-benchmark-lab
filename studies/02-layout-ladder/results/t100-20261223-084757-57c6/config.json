@@ -1,0 +1,13 @@
+{
+  "tier": "t100",
+  "reps": 1,
+  "seq": 4,
+  "conc": 16,
+  "burst": 64,
+  "cell_budget_s": 900,
+  "burst_budget_s": 180,
+  "prewarm_max_gb": 20,
+  "layouts": "nopo,po,auto",
+  "warehouses": "serverless,rt",
+  "run_id": "20261223-084757-57c6"
+}
